@@ -1,5 +1,5 @@
 {
-  "name": "orbitype-astro-template",
+  "name": "arandela",
   "version": "0.1.0",
   "private": true,
   "license": "proprietary",
@@ -40,9 +40,13 @@
     "check:middleware": "node scripts/check-middleware.mjs",
     "check:no-ddl-in-api": "node scripts/check-no-ddl-in-api.mjs",
     "check:skills": "node scripts/check-skills-symlinks.mjs",
+    "check:sanitize": "node scripts/check-sanitize-runtime.mjs",
+    "check:vercel-env": "node scripts/check-vercel-env.mjs",
+    "check:git-remote": "node scripts/check-git-remote.mjs",
     "cms:validate": "node scripts/cms-validate.mjs",
     "bootstrap": "node scripts/bootstrap.mjs",
-    "verify": "pnpm run lint && pnpm run typecheck && pnpm run check:node && pnpm run check:skills && pnpm run check:cms-routes && pnpm run check:section-contracts && pnpm run check:content-placeholders && pnpm run check:docs && pnpm run check:assets && pnpm run check:middleware && pnpm run check:no-ddl-in-api && pnpm run cms:validate && pnpm run check:leakage && pnpm run test:e2e && ORBITYPE_MOCK=true pnpm run build:server && ORBITYPE_MOCK=true pnpm run build:static"
+    "setup:client": "node scripts/setup.mjs && node scripts/bootstrap.mjs",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run check:node && pnpm run check:skills && pnpm run check:cms-routes && pnpm run check:section-contracts && pnpm run check:content-placeholders && pnpm run check:docs && pnpm run check:assets && pnpm run check:middleware && pnpm run check:no-ddl-in-api && pnpm run cms:validate && pnpm run check:leakage && pnpm run check:sanitize && pnpm run check:git-remote && pnpm run test:e2e && ORBITYPE_MOCK=true pnpm run build:server && ORBITYPE_MOCK=true pnpm run build:static"
   },
   "dependencies": {
     "@astrojs/vercel": "11.0.3",

@@ -89,14 +89,23 @@ async function main() {
   }
 
   let commit = null
+  let canonicalRepository = null
   try {
     commit = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim()
   } catch {
     // leave null when not in a git checkout
   }
+  try {
+    canonicalRepository = execSync("git remote get-url origin", {
+      encoding: "utf8",
+    }).trim()
+  } catch {
+    // leave null when no origin remote
+  }
 
   const lock = {
     repository: "arrobabeto/orbitype-astro-template",
+    canonicalRepository,
     version: pkg.version ?? "0.1.0",
     commit,
     createdAt: new Date().toISOString(),
@@ -112,6 +121,14 @@ async function main() {
     "\nok    bootstrap wrote package name, locale, template.lock.json",
   )
   console.log("      Next: pnpm run cms:install && pnpm run cms:seed")
+  console.log(
+    "      Vercel must point to this same git repository (not a fork copy).",
+  )
+  if (locale !== "en") {
+    console.log(
+      "      Non-English locale: update home sections and content-manifest.json when replacing SectionWelcome.",
+    )
+  }
   rl.close()
 }
 

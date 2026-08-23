@@ -21,7 +21,9 @@ const title = translate(phrases.page_not_found, locale)
       404
     </p>
     <h1 class="mb-4 text-4xl font-semibold tracking-tight">{title}</h1>
-    <p class="mb-8 text-neutral-600">The page you requested does not exist.</p>
+    <p class="mb-8 text-neutral-600">
+      {translate(phrases.page_not_found_description, locale)}
+    </p>
     <a
       href="/"
       class="bg-brand-900 inline-flex rounded-lg px-5 py-2.5 text-sm font-medium text-white"
