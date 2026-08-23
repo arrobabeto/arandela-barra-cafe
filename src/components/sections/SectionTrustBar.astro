@@ -1,11 +1,6 @@
 ---
 // SectionTrustBar.astro — Figma section-2-trust.
-//
-// CMS JSON:
-// {
-//   "items": [{ "text": { "es": "3 sucursales" }, "sub": { "es": "en San Luis Potosí" } }],
-//   "_orbi": { "component": "SectionTrustBar" }
-// }
+// Mobile: 2×2 grid. Desktop: single horizontal row.
 import { translate } from "~/lib/i18n"
 import type { I18nString } from "~/types/i18n"
 import type { Locale } from "~/config/locales"
@@ -29,9 +24,9 @@ const { items = [], locale } = Astro.props
       class="bg-pine-800 border-pine-700 border-y"
       data-testid="section-trust"
     >
-      <ul class="container-wide flex h-24 flex-wrap items-center justify-between gap-x-8 gap-y-3">
+      <ul class="container-wide grid grid-cols-2 gap-x-4 gap-y-6 py-8 md:flex md:h-24 md:flex-wrap md:items-center md:justify-between md:gap-x-8 md:gap-y-3 md:py-0">
         {items.map((item, index) => (
-          <li class="flex items-center gap-8">
+          <li class="flex min-w-0 items-center gap-8">
             <span class="flex flex-col gap-0.5">
               <span class="text-cream text-sm leading-[18px] font-semibold">
                 {translate(item.text, locale)}

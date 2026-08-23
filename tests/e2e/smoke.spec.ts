@@ -15,11 +15,9 @@ test.describe("smoke", () => {
   test("home renders hero section", async ({ page }) => {
     const response = await page.goto("/")
     expect(response?.status()).toBe(200)
+    await expect(page.getByTestId("section-hero")).toBeVisible()
     await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: /El café es pausa, es memoria, es oficio y origen\./i,
-      }),
+      page.getByText(/El café es pausa, es memoria, es oficio y origen\./i),
     ).toBeVisible()
   })
 

@@ -39,13 +39,17 @@ const {
 const legal = translate(legalLabel, locale)
 ---
 
-<footer class="bg-pine-900 border-pine-700 border-t pt-25 pb-16">
-  <div class="container-wide flex flex-col gap-20">
-    <div class="flex flex-wrap justify-between gap-10">
+<footer
+  class="bg-pine-900 border-pine-700 border-t pt-16 pb-12 md:pt-25 md:pb-16"
+>
+  <div class="container-wide flex flex-col gap-12 md:gap-20">
+    <div
+      class="grid gap-10 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-between"
+    >
       {
         addresses.map((address) => (
-          <div class="flex max-w-[300px] flex-col gap-4">
-            <p class="flex items-center gap-2">
+          <div class="flex max-w-[300px] flex-col gap-3 md:gap-4">
+            <p class="flex flex-wrap items-center gap-2">
               <span
                 class:list={[
                   "font-serif text-lg leading-6 font-bold",
@@ -94,15 +98,19 @@ const legal = translate(legalLabel, locale)
     </div>
 
     <div
-      class="border-pine-700 flex flex-wrap items-center justify-between gap-4 border-t pt-8"
+      class="border-pine-700 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
     >
       <p
-        class="text-cream/50 flex flex-wrap items-center gap-6 text-[13px] leading-[17px]"
+        class="text-cream/50 flex flex-col gap-2 text-[13px] leading-[17px] sm:flex-row sm:flex-wrap sm:items-center sm:gap-6"
       >
         {
           notes.map((note, index) => (
             <>
-              {index > 0 && <span aria-hidden="true">·</span>}
+              {index > 0 && (
+                <span class="hidden sm:inline" aria-hidden="true">
+                  ·
+                </span>
+              )}
               <span>{translate(note, locale)}</span>
             </>
           ))
