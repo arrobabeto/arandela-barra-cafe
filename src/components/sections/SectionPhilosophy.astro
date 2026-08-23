@@ -1,6 +1,6 @@
 ---
 // SectionPhilosophy.astro — Figma section-3-especialidad.
-// Two-column intro over a row of principle cards.
+// Mobile stacks intro → photo → body → cards (Figma Mobile 390).
 import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
 import Tag from "~/components/common/Tag.astro"
 import { translate } from "~/lib/i18n"
@@ -41,35 +41,43 @@ const {
 const link = translate(linkLabel, locale)
 ---
 
-<section id={id} class="bg-pine-800 py-30" data-testid="section-philosophy">
-  <div class="container-wide flex flex-col gap-20">
-    <div class="grid items-center gap-20 lg:grid-cols-2">
-      <div class="flex flex-col gap-6">
+<section
+  id={id}
+  class="bg-pine-800 section-pad"
+  data-testid="section-philosophy"
+>
+  <div class="container-wide section-stack">
+    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-6">
+      <div class="flex flex-col gap-5 md:gap-6">
         <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
-        <h2 class="section-heading text-cream text-4xl leading-[45px]">
+        <h2
+          class="section-heading text-cream text-[26px] leading-8 md:text-4xl md:leading-[45px]"
+        >
           {translate(title, locale)}
         </h2>
+      </div>
+      <PhotoPlaceholder
+        src={image}
+        label={imageLabel}
+        class="aspect-[342/220] w-full max-w-none justify-self-center lg:row-span-2 lg:aspect-[3/4] lg:max-h-[420px] lg:max-w-[320px] lg:justify-self-end"
+      />
+      <div class="flex flex-col gap-5 md:gap-6">
         {
           paragraphs.map((paragraph) => (
-            <p class="text-cream/85 text-base leading-[26px]">
+            <p class="text-cream/85 text-[15px] leading-6 md:text-base md:leading-[26px]">
               {translate(paragraph, locale)}
             </p>
           ))
         }
       </div>
-      <PhotoPlaceholder
-        src={image}
-        label={imageLabel}
-        class="aspect-[3/4] max-h-[420px] w-full max-w-[320px] justify-self-center lg:justify-self-end"
-      />
     </div>
 
     {
       cards.length > 0 && (
-        <ul class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <ul class="grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
           {cards.map((card) => (
-            <li class="bg-pine-700 flex flex-col gap-4 rounded-lg p-8">
-              <h3 class="section-heading text-amber text-xl leading-[27px]">
+            <li class="bg-pine-700 flex flex-col gap-3 rounded-lg p-6 md:gap-4 md:p-8">
+              <h3 class="section-heading text-amber text-lg leading-6 md:text-xl md:leading-[27px]">
                 {translate(card.title, locale)}
               </h3>
               <p class="text-cream/85 text-sm leading-[21px]">

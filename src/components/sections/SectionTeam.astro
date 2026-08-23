@@ -39,23 +39,25 @@ const {
 const link = translate(linkLabel, locale)
 ---
 
-<section id={id} class="bg-pine-800 py-30" data-testid="section-team">
-  <div class="container-wide flex flex-col gap-16">
-    <div class="flex max-w-[800px] flex-col gap-5">
+<section id={id} class="bg-pine-800 section-pad" data-testid="section-team">
+  <div class="container-wide section-stack">
+    <div class="flex max-w-[800px] flex-col gap-4 md:gap-5">
       <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
-      <h2 class="display-line text-amber text-5xl leading-[58px]">
+      <h2
+        class="display-line text-amber text-[28px] leading-[34px] md:text-5xl md:leading-[58px]"
+      >
         {translate(title, locale)}
       </h2>
       {
         paragraphs.map((paragraph) => (
-          <p class="text-cream/85 text-lg leading-[29px]">
+          <p class="text-cream/85 text-[15px] leading-6 md:text-lg md:leading-[29px]">
             {translate(paragraph, locale)}
           </p>
         ))
       }
     </div>
 
-    <ul class="grid gap-6 lg:grid-cols-3">
+    <ul class="grid gap-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
       {
         members.map((member) => (
           <li class="flex flex-col gap-4">
@@ -65,8 +67,8 @@ const link = translate(linkLabel, locale)
               class="aspect-[819/1024] w-full"
             />
             <div class="flex flex-col gap-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="section-heading text-amber text-[22px] leading-[29px]">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="section-heading text-amber text-[20px] leading-[27px] md:text-[22px] md:leading-[29px]">
                   {translate(member.name, locale)}
                 </h3>
                 <Tag label={translate(member.badge, locale)} tone="amber" />

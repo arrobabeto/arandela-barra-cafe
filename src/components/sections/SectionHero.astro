@@ -1,19 +1,7 @@
 ---
 // SectionHero.astro — Figma section-1-hero (+ section-0-header overlay).
-//
-// CMS JSON:
-// {
-//   "tag":      { "es": "Barra de café & Tostaduría" },
-//   "title":    { "es": "El café es pausa…" },       // kicker (display, not H1)
-//   "subtitle": { "es": "Café de especialidad…" }, // H1 — focus keyphrase
-//   "lead":     { "es": "Tostamos nuestro grano…" },
-//   "primaryCta":   { "label": { "es": "Visítanos" }, "href": "#sucursales" },
-//   "secondaryCta": { "label": { "es": "Conoce nuestros cafés" }, "href": "#cafes" },
-//   "backgroundImage": "/images/hero-barra.jpg",
-//   "backgroundLabel": "Barista preparando café de especialidad…", // img alt
-//   "header": { "brandName": "Arandela", "navLinks": [...] },
-//   "_orbi": { "component": "SectionHero" }
-// }
+// Desktop keeps the full-bleed photo; mobile scales type and stacks CTAs
+// (Figma Mobile 390) while keeping the real background image.
 import SiteHeader from "~/components/layout/SiteHeader.astro"
 import type { NavLink } from "~/components/layout/SiteHeader.astro"
 import { translate } from "~/lib/i18n"
@@ -62,7 +50,7 @@ const secondary = translate(secondaryCta?.label, locale)
 ---
 
 <section
-  class="bg-pine-800 relative min-h-[900px] overflow-hidden"
+  class="bg-pine-800 relative min-h-[100svh] overflow-hidden md:min-h-[900px]"
   data-testid="section-hero"
 >
   {
@@ -87,12 +75,12 @@ const secondary = translate(secondaryCta?.label, locale)
     )
   }
   <div
-    class="from-espresso/90 via-espresso/70 to-espresso/35 pointer-events-none absolute inset-0 bg-gradient-to-r"
+    class="from-espresso/90 via-espresso/75 to-espresso/45 md:via-espresso/70 md:to-espresso/35 pointer-events-none absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r"
     aria-hidden="true"
   >
   </div>
   <div
-    class="from-espresso/50 to-espresso/40 pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent"
+    class="from-espresso/60 to-espresso/40 pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent"
     aria-hidden="true"
   >
   </div>
@@ -102,9 +90,9 @@ const secondary = translate(secondaryCta?.label, locale)
   </div>
 
   <div
-    class="container-wide relative flex min-h-[900px] flex-col justify-center pt-30"
+    class="container-wide relative flex min-h-[100svh] flex-col justify-end pt-24 pb-10 md:min-h-[900px] md:justify-center md:pt-30 md:pb-0"
   >
-    <div class="flex max-w-[960px] flex-col gap-5">
+    <div class="flex max-w-[960px] flex-col gap-4 md:gap-5">
       {
         translate(tag, locale) && (
           <span class="border-amber bg-amber/10 text-amber inline-flex w-fit rounded border px-2.5 py-1 text-[11px] leading-[14px] font-medium uppercase">
@@ -114,21 +102,21 @@ const secondary = translate(secondaryCta?.label, locale)
       }
       {
         translate(title, locale) && (
-          <p class="display-line text-amber text-[64px] leading-[74px]">
+          <p class="display-line text-amber text-[36px] leading-[43px] md:text-[64px] md:leading-[74px]">
             {translate(title, locale)}
           </p>
         )
       }
       {
         translate(subtitle, locale) && (
-          <h1 class="section-heading text-cream text-[32px] leading-10">
+          <h1 class="section-heading text-cream text-[22px] leading-[29px] md:text-[32px] md:leading-10">
             {translate(subtitle, locale)}
           </h1>
         )
       }
       {
         translate(lead, locale) && (
-          <p class="text-cream/85 max-w-[760px] text-lg leading-[29px]">
+          <p class="text-cream/85 max-w-[760px] text-[15px] leading-6 md:text-lg md:leading-[29px]">
             {translate(lead, locale)}
           </p>
         )
@@ -137,11 +125,11 @@ const secondary = translate(secondaryCta?.label, locale)
 
     {
       (primary || secondary) && (
-        <div class="mt-8 flex flex-wrap items-center gap-4">
+        <div class="mt-7 flex w-full max-w-[960px] flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           {primary && (
             <a
               href={primaryCta?.href ?? "#"}
-              class="bg-amber text-espresso enter:bg-amber/90 rounded-md px-7 py-4 text-[15px] font-bold transition-colors"
+              class="bg-amber text-espresso enter:bg-amber/90 w-full rounded-md px-7 py-3.5 text-center text-[15px] font-bold transition-colors sm:w-auto sm:py-4"
             >
               {primary}
             </a>
@@ -149,7 +137,7 @@ const secondary = translate(secondaryCta?.label, locale)
           {secondary && (
             <a
               href={secondaryCta?.href ?? "#"}
-              class="border-cream text-cream enter:bg-cream/10 rounded-md border px-7 py-4 text-[15px] font-semibold transition-colors"
+              class="border-cream text-cream enter:bg-cream/10 w-full rounded-md border px-7 py-3.5 text-center text-[15px] font-semibold transition-colors sm:w-auto sm:py-4"
             >
               {secondary}
             </a>

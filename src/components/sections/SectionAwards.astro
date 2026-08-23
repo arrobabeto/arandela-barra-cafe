@@ -1,6 +1,5 @@
 ---
 // SectionAwards.astro — Figma section-7-premios.
-// Competition timeline; one entry may be highlighted and one left pending.
 import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
 import Tag from "~/components/common/Tag.astro"
 import { translate } from "~/lib/i18n"
@@ -40,19 +39,21 @@ const {
 
 <section
   id={id}
-  class="bg-pine-800 border-pine-700 border-y py-30"
+  class="bg-pine-800 border-pine-700 section-pad border-y"
   data-testid="section-awards"
 >
-  <div class="container-wide grid items-center gap-20 lg:grid-cols-2">
-    <div class="flex flex-col gap-12">
-      <div class="flex flex-col gap-5">
+  <div class="container-wide grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+    <div class="flex flex-col gap-8 md:gap-12">
+      <div class="flex flex-col gap-4 md:gap-5">
         <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
-        <h2 class="section-heading text-amber text-[44px] leading-[53px]">
+        <h2
+          class="section-heading text-amber text-[28px] leading-[34px] md:text-[44px] md:leading-[53px]"
+        >
           {translate(title, locale)}
         </h2>
         {
           paragraphs.map((paragraph) => (
-            <p class="text-cream/85 text-base leading-[26px]">
+            <p class="text-cream/85 text-[15px] leading-6 md:text-base md:leading-[26px]">
               {translate(paragraph, locale)}
             </p>
           ))
@@ -70,22 +71,22 @@ const {
             >
               <div
                 class:list={[
-                  "flex items-center gap-6",
+                  "flex items-start gap-4 md:items-center md:gap-6",
                   milestone.variant === "highlight" &&
                     "bg-pine-700 rounded-lg p-4",
                 ]}
               >
                 {milestone.variant === "highlight" ? (
-                  <span class="border-amber bg-amber/10 text-amber flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 font-serif text-base font-bold">
+                  <span class="border-amber bg-amber/10 text-amber flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 font-serif text-sm font-bold md:h-14 md:w-14 md:text-base">
                     {translate(milestone.year, locale)}
                   </span>
                 ) : (
                   <span
                     class:list={[
-                      "w-[60px] shrink-0 font-serif leading-[21px] break-words",
+                      "w-[52px] shrink-0 font-serif leading-[21px] break-words md:w-[60px]",
                       milestone.variant === "pending"
                         ? "text-cream/40 text-base font-semibold"
-                        : "text-amber text-xl leading-[27px] font-bold",
+                        : "text-amber text-lg leading-6 font-bold md:text-xl md:leading-[27px]",
                     ]}
                   >
                     {translate(milestone.year, locale)}
@@ -94,7 +95,7 @@ const {
 
                 <div class="flex flex-1 flex-wrap items-center gap-2">
                   {milestone.title && (
-                    <p class="text-amber w-full font-serif text-xl leading-[27px] font-bold">
+                    <p class="text-amber w-full font-serif text-lg leading-6 font-bold md:text-xl md:leading-[27px]">
                       {translate(milestone.title, locale)}
                     </p>
                   )}
@@ -103,7 +104,7 @@ const {
                       "leading-5",
                       milestone.variant === "pending"
                         ? "text-cream/50 text-sm italic"
-                        : "text-cream/90 text-[15px]",
+                        : "text-cream/90 text-sm md:text-[15px]",
                     ]}
                   >
                     {translate(milestone.text, locale)}
@@ -123,7 +124,7 @@ const {
     <PhotoPlaceholder
       src={image}
       label={imageLabel}
-      class="aspect-[819/1024] w-full max-w-[420px] justify-self-center lg:justify-self-end"
+      class="aspect-[342/320] w-full max-w-none justify-self-center md:aspect-[819/1024] md:max-w-[420px] lg:justify-self-end"
     />
   </div>
 </section>
