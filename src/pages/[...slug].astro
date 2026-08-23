@@ -82,7 +82,7 @@ const seo = buildPageSeo({
 })
 ---
 
-<Base locale={locale}>
+<Base locale={locale} chrome={false}>
   <Fragment slot="head">
     <Seo {...seo} />
     <JsonLd data={seo.jsonLd} />

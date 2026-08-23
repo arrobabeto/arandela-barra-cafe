@@ -1,0 +1,109 @@
+---
+// SectionBakery.astro — Figma section-5-panaderia.
+// Narrative column beside a stack of product rows.
+import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Product {
+  name?: I18nString
+  badge?: I18nString
+  description?: I18nString
+  pairing?: I18nString
+  imageLabel?: string
+  image?: string
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  paragraphs?: I18nString[]
+  linkLabel?: I18nString
+  linkHref?: string
+  imageLabel?: string
+  image?: string
+  products?: Product[]
+  locale: Locale
+}
+
+const {
+  id,
+  tag,
+  title,
+  paragraphs = [],
+  linkLabel,
+  linkHref = "#",
+  imageLabel,
+  image,
+  products = [],
+  locale,
+} = Astro.props
+
+const link = translate(linkLabel, locale)
+---
+
+<section
+  id={id}
+  class="bg-cream border-caramel/20 border-y py-30"
+  data-testid="section-bakery"
+>
+  <div class="container-wide grid gap-20 lg:grid-cols-[500px_1fr]">
+    <div class="flex flex-col gap-8">
+      <div class="flex flex-col gap-5">
+        <Tag label={translate(tag, locale)} tone="caramel" class="w-fit" />
+        <h2 class="section-heading text-espresso text-4xl leading-[45px]">
+          {translate(title, locale)}
+        </h2>
+        {
+          paragraphs.map((paragraph) => (
+            <p class="text-espresso/85 text-base leading-[26px]">
+              {translate(paragraph, locale)}
+            </p>
+          ))
+        }
+      </div>
+      {
+        link && (
+          <a
+            href={linkHref}
+            class="text-caramel enter:no-underline w-fit text-[15px] font-semibold underline"
+          >
+            {link}
+          </a>
+        )
+      }
+      <PhotoPlaceholder src={image} label={imageLabel} class="min-h-[260px]" />
+    </div>
+
+    <ul class="flex flex-col gap-5">
+      {
+        products.map((product) => (
+          <li class="border-caramel/20 flex flex-col gap-5 rounded-lg border bg-white p-4 sm:flex-row">
+            <PhotoPlaceholder
+              src={product.image}
+              label={product.imageLabel}
+              class="h-[120px] w-full shrink-0 overflow-hidden sm:w-40"
+            />
+            <div class="flex flex-1 flex-col gap-2">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="section-heading text-espresso text-lg leading-6">
+                  {translate(product.name, locale)}
+                </h3>
+                <Tag label={translate(product.badge, locale)} tone="caramel" />
+              </div>
+              <p class="text-espresso/80 text-sm leading-5">
+                {translate(product.description, locale)}
+              </p>
+              <p class="text-caramel text-xs leading-4 font-medium">
+                {translate(product.pairing, locale)}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

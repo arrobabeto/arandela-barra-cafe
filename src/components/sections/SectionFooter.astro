@@ -1,0 +1,123 @@
+---
+// SectionFooter.astro — Figma section-11-footer.
+// Site chrome for CMS pages: branch addresses plus link and social columns.
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Address {
+  name?: I18nString
+  badge?: I18nString
+  lines?: I18nString[]
+  muted?: boolean
+}
+
+interface LinkColumn {
+  title?: I18nString
+  links?: { label?: I18nString; href?: string }[]
+}
+
+interface Props {
+  addresses?: Address[]
+  columns?: LinkColumn[]
+  notes?: I18nString[]
+  legalLabel?: I18nString
+  legalHref?: string
+  locale: Locale
+}
+
+const {
+  addresses = [],
+  columns = [],
+  notes = [],
+  legalLabel,
+  legalHref = "#",
+  locale,
+} = Astro.props
+
+const legal = translate(legalLabel, locale)
+---
+
+<footer class="bg-pine-900 border-pine-700 border-t pt-25 pb-16">
+  <div class="container-wide flex flex-col gap-20">
+    <div class="flex flex-wrap justify-between gap-10">
+      {
+        addresses.map((address) => (
+          <div class="flex max-w-[300px] flex-col gap-4">
+            <p class="flex items-center gap-2">
+              <span
+                class:list={[
+                  "font-serif text-lg leading-6 font-bold",
+                  address.muted ? "text-cream/40" : "text-amber",
+                ]}
+              >
+                {translate(address.name, locale)}
+              </span>
+              <Tag label={translate(address.badge, locale)} tone="amber" />
+            </p>
+            {(address.lines ?? []).map((line) => (
+              <p
+                class:list={[
+                  "text-sm leading-[22px]",
+                  address.muted ? "text-cream/50" : "text-cream/70",
+                ]}
+              >
+                {translate(line, locale)}
+              </p>
+            ))}
+          </div>
+        ))
+      }
+
+      {
+        columns.map((column) => (
+          <div class="flex flex-col gap-3">
+            <p class="text-amber text-xs leading-4 font-bold uppercase">
+              {translate(column.title, locale)}
+            </p>
+            <ul class="flex flex-col gap-3 text-sm leading-[18px]">
+              {(column.links ?? []).map((link) => (
+                <li>
+                  <a
+                    href={link.href ?? "#"}
+                    class="text-cream/80 enter:text-amber transition-colors"
+                  >
+                    {translate(link.label, locale)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="border-pine-700 flex flex-wrap items-center justify-between gap-4 border-t pt-8"
+    >
+      <p
+        class="text-cream/50 flex flex-wrap items-center gap-6 text-[13px] leading-[17px]"
+      >
+        {
+          notes.map((note, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">·</span>}
+              <span>{translate(note, locale)}</span>
+            </>
+          ))
+        }
+      </p>
+      {
+        legal && (
+          <a
+            href={legalHref}
+            class="text-cream/50 enter:text-cream text-[13px] leading-[17px] underline transition-colors"
+          >
+            {legal}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</footer>

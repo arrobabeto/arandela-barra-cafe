@@ -44,3 +44,5 @@ node .agents/skills/figma-rest-design-reader/scripts/figma.mjs export 7:2 png 2
 - Map colors to tokens in `src/styles/global.css`.
 - Prefer existing `Section*.astro` components before creating new ones.
 - Treat frames/pages named like "Content pending" as unapproved copy.
+- Compress JPG/WebP before placing assets in `public/`.
+- After exports to `public/`, run `pnpm run check:assets`.

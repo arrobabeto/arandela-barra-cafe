@@ -1,0 +1,40 @@
+---
+// Photo slot: real image when `src` is set, otherwise the Figma art-direction
+// note so undelivered photography stays visibly provisional.
+interface Props {
+  src?: string
+  label?: string
+  class?: string
+}
+
+const { src, label, class: className = "" } = Astro.props
+---
+
+{
+  src ? (
+    <div class:list={["overflow-hidden rounded-lg", className]}>
+      <img
+        src={src}
+        alt={label ?? ""}
+        class="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ) : (
+    <div
+      class:list={[
+        "bg-bark/20 border-bark/30 flex items-center justify-center rounded-lg border p-6",
+        className,
+      ]}
+      role="img"
+      aria-label={label}
+    >
+      {label && (
+        <span class="text-espresso/70 text-center text-[13px] leading-[17px]">
+          {label}
+        </span>
+      )}
+    </div>
+  )
+}

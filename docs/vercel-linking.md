@@ -9,6 +9,8 @@ pnpm dlx vercel@latest login
 pnpm dlx vercel@latest link
 ```
 
+Import the **same git repository** you use for development. If Vercel points at a different repo, production deploys will not include your fixes.
+
 Record org id and project id as CI secrets (`VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`), never in the public repo.
 
 ## CI pattern (optional deploy job)

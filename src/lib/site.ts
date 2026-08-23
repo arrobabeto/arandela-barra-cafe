@@ -1,6 +1,7 @@
 import {
   PUBLIC_ORGANIZATION_LOGO,
   PUBLIC_ORGANIZATION_NAME,
+  PUBLIC_ORGANIZATION_SAME_AS,
   PUBLIC_SITE_DESCRIPTION,
   PUBLIC_SITE_NAME,
   PUBLIC_SITE_URL,
@@ -49,6 +50,13 @@ export function organizationLogo(): string {
   const logo = PUBLIC_ORGANIZATION_LOGO
   if (logo.startsWith("http")) return logo
   return `${siteUrl()}${logo.startsWith("/") ? logo : `/${logo}`}`
+}
+
+/** Official profile URLs for Organization `sameAs` (comma-separated env). */
+export function organizationSameAs(): string[] {
+  return PUBLIC_ORGANIZATION_SAME_AS.split(",")
+    .map((url) => url.trim())
+    .filter((url) => url.startsWith("http"))
 }
 
 export function absoluteUrl(path: string): string {

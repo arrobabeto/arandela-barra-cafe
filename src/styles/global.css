@@ -2,23 +2,33 @@
 
 /*
  * Design tokens. Tailwind 4 is CSS-first — this block is the single place to
- * retheme a project. There is no JS config file and no `darkMode` key.
+ * retheme the project. There is no JS config file and no `darkMode` key.
  *
- * These tokens are deliberately neutral placeholders. Replace them per
- * project; do not hardcode colour values in components (ADR-0008).
+ * Palette and type scale come from the Figma frame
+ * "Arandela — Landing Desktop 1440". Do not hardcode colour values in
+ * components (ADR-0008).
  */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 
-  --color-brand-50: #f0f7ff;
-  --color-brand-100: #e0effe;
-  --color-brand-300: #7cc4fa;
-  --color-brand-500: #0ea5e9;
-  --color-brand-700: #0369a1;
-  --color-brand-900: #0e2138;
+  /* Warm neutrals */
+  --color-espresso: #1c0f07;
+  --color-bark: #3d1f0d;
+  --color-cream: #f5edd8;
 
-  --spacing-section: 5rem;
+  /* Accents */
+  --color-amber: #e8a83c;
+  --color-caramel: #8a5406;
+  --color-clay: #b85c3a;
+
+  /* Greens */
+  --color-pine-900: #112524;
+  --color-pine-800: #1b3a38;
+  --color-pine-700: #244846;
+  --color-sage: #7bbfb5;
+
+  --spacing-section: 7.5rem;
 }
 
 @custom-variant enter (&:hover, &:focus-visible);
@@ -30,11 +40,11 @@
   }
 
   body {
-    @apply bg-white font-sans text-neutral-900 antialiased;
+    @apply bg-cream text-espresso font-sans antialiased;
   }
 
   :focus-visible {
-    @apply outline-brand-500 outline-2 outline-offset-2;
+    @apply outline-amber outline-2 outline-offset-2;
   }
 }
 
@@ -49,7 +59,69 @@
     @apply mx-auto w-full max-w-3xl px-6;
   }
 
+  /*
+   * The Figma frame is 1440 wide with 80px gutters, so the content column is
+   * 1280. Capping at 1440 and padding inside reproduces that exactly at the
+   * design width and degrades cleanly below it.
+   */
   .container-wide {
-    @apply mx-auto w-full max-w-6xl px-6;
+    @apply mx-auto w-full max-w-[1440px] px-6 md:px-12 xl:px-20;
+  }
+
+  /*
+   * No `text-balance` here: the Figma frame wraps headings at their natural
+   * break points, and balancing moves words to the wrong line.
+   */
+  .display-line {
+    @apply font-serif font-bold tracking-tight;
+  }
+
+  .section-heading {
+    @apply font-serif font-semibold tracking-tight;
+  }
+
+  .courses-carousel__controls {
+    @apply flex items-center gap-4 md:gap-6;
+  }
+
+  .courses-carousel__viewport {
+    @apply min-w-0 flex-1 overflow-hidden;
+  }
+
+  .courses-carousel__track {
+    @apply flex gap-8;
+    transition: transform 0.35s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .courses-carousel__track {
+      transition: none;
+    }
+  }
+
+  .courses-carousel__slide {
+    flex: 0 0 100%;
+  }
+
+  @media (min-width: 768px) {
+    .courses-carousel__slide {
+      flex: 0 0 calc((100% - 4rem) / 3);
+    }
+  }
+
+  .courses-carousel__arrow {
+    @apply border-espresso text-espresso enter:bg-espresso/5 flex size-11 shrink-0 items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-35;
+  }
+
+  .courses-carousel__pagination {
+    @apply mt-8 flex justify-center gap-2;
+  }
+
+  .courses-carousel__dot {
+    @apply bg-espresso/25 size-2 cursor-pointer rounded-full border-0 p-0 transition-colors;
+  }
+
+  .courses-carousel__dot[aria-current="true"] {
+    @apply bg-espresso;
   }
 }

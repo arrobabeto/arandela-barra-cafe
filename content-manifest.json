@@ -1,7 +1,19 @@
 {
   "requiredPages": {
     "home": {
-      "components": ["SectionHero"]
+      "components": [
+        "SectionHero",
+        "SectionTrustBar",
+        "SectionPhilosophy",
+        "SectionCoffees",
+        "SectionBakery",
+        "SectionTeam",
+        "SectionAwards",
+        "SectionCourses",
+        "SectionReviews",
+        "SectionLocations",
+        "SectionFooter"
+      ]
     }
   }
 }

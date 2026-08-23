@@ -1,0 +1,284 @@
+---
+// SectionCourses.astro — Figma section-8-cursos.
+// Event poster carousel (3 cards on xl); CTAs are CMS-editable placeholders
+// until reservation and detail URLs are wired.
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface EventPoster {
+  title?: I18nString
+  image?: string
+  reserveLabel?: I18nString
+  reserveHref?: string
+  infoLabel?: I18nString
+  infoHref?: string
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  paragraphs?: I18nString[]
+  events?: EventPoster[]
+  locale: Locale
+}
+
+const { id, tag, title, paragraphs = [], events = [], locale } = Astro.props
+
+const carouselLabel = translate(title, locale) || "Eventos y talleres"
+---
+
+<section id={id} class="bg-sage py-30" data-testid="section-courses">
+  <div class="container-wide flex flex-col gap-16">
+    <div class="flex max-w-[720px] flex-col gap-6">
+      <Tag label={translate(tag, locale)} tone="ink" class="w-fit" />
+      <h2 class="section-heading text-espresso text-[44px] leading-[53px]">
+        {translate(title, locale)}
+      </h2>
+      {
+        paragraphs.map((paragraph) => (
+          <p class="text-espresso/90 text-[17px] leading-[27px]">
+            {translate(paragraph, locale)}
+          </p>
+        ))
+      }
+    </div>
+
+    {
+      events.length > 0 && (
+        <div class="courses-carousel" data-courses-carousel>
+          <div class="courses-carousel__controls">
+            <button
+              type="button"
+              class="courses-carousel__arrow"
+              data-carousel-prev
+              aria-label="Eventos anteriores"
+              disabled
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.5 15L7.5 10L12.5 5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div
+              class="courses-carousel__viewport"
+              data-carousel-viewport
+              role="region"
+              aria-roledescription="carousel"
+              aria-label={carouselLabel}
+            >
+              <ul
+                class="courses-carousel__track"
+                data-carousel-track
+                role="list"
+              >
+                {events.map((event) => {
+                  const name = translate(event.title, locale)
+                  const reserve = translate(event.reserveLabel, locale)
+                  const info = translate(event.infoLabel, locale)
+                  return (
+                    <li
+                      class="courses-carousel__slide flex flex-col gap-4"
+                      data-carousel-slide
+                    >
+                      <div class="overflow-hidden rounded-lg bg-white shadow-sm">
+                        {event.image ? (
+                          <img
+                            src={event.image}
+                            alt={name}
+                            class="aspect-[819/1024] w-full object-cover"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : null}
+                      </div>
+                      <div class="flex flex-wrap gap-3">
+                        {reserve && (
+                          <a
+                            href={event.reserveHref ?? "#"}
+                            class="bg-espresso enter:bg-espresso/90 rounded-md px-5 py-3 text-[13px] leading-[17px] font-bold text-white transition-colors"
+                          >
+                            {reserve}
+                          </a>
+                        )}
+                        {info && (
+                          <a
+                            href={event.infoHref ?? "#"}
+                            class="border-espresso text-espresso enter:bg-espresso/5 rounded-md border px-5 py-3 text-[13px] leading-[17px] font-semibold transition-colors"
+                          >
+                            {info}
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              class="courses-carousel__arrow"
+              data-carousel-next
+              aria-label="Siguientes eventos"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7.5 15L12.5 10L7.5 5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <nav
+            class="courses-carousel__pagination"
+            data-carousel-pagination
+            aria-label="Paginación de eventos"
+            hidden
+          />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  function slidesPerPage() {
+    if (window.matchMedia("(min-width: 768px)").matches) return 3
+    return 1
+  }
+
+  function mountCarousel(
+    track: HTMLElement,
+    prev: HTMLButtonElement,
+    next: HTMLButtonElement,
+    pagination: HTMLElement,
+    slides: NodeListOf<Element>,
+  ) {
+    let page = 0
+
+    function pageCount() {
+      return Math.max(1, Math.ceil(slides.length / slidesPerPage()))
+    }
+
+    function offsetForPage(index: number) {
+      const slide = slides[0]
+      if (!(slide instanceof HTMLElement)) return 0
+
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 32
+      const slideWidth = slide.offsetWidth
+      return index * slidesPerPage() * (slideWidth + gap)
+    }
+
+    function renderPagination() {
+      pagination.innerHTML = ""
+      const total = pageCount()
+      const needsNav = slides.length > slidesPerPage()
+
+      pagination.hidden = !needsNav
+      prev.hidden = !needsNav
+      next.hidden = !needsNav
+
+      if (!needsNav) return
+
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("button")
+        dot.type = "button"
+        dot.className = "courses-carousel__dot"
+        dot.setAttribute("aria-label", `Página ${i + 1}`)
+        dot.addEventListener("click", () => {
+          page = i
+          update()
+        })
+        pagination.append(dot)
+      }
+    }
+
+    function update() {
+      const total = pageCount()
+      page = Math.min(page, total - 1)
+
+      track.style.transform = `translateX(-${offsetForPage(page)}px)`
+
+      prev.disabled = page === 0
+      next.disabled = page >= total - 1
+
+      for (const [index, dot] of pagination
+        .querySelectorAll("button")
+        .entries()) {
+        dot.setAttribute("aria-current", index === page ? "true" : "false")
+      }
+    }
+
+    prev.addEventListener("click", () => {
+      page = Math.max(0, page - 1)
+      update()
+    })
+
+    next.addEventListener("click", () => {
+      page = Math.min(pageCount() - 1, page + 1)
+      update()
+    })
+
+    const onResize = () => {
+      renderPagination()
+      update()
+    }
+
+    window.addEventListener("resize", onResize)
+    renderPagination()
+    update()
+  }
+
+  function initCoursesCarousels() {
+    for (const el of document.querySelectorAll("[data-courses-carousel]")) {
+      if (!(el instanceof HTMLElement)) continue
+      if (el.dataset.carouselInit === "true") continue
+
+      const track = el.querySelector("[data-carousel-track]")
+      const prev = el.querySelector("[data-carousel-prev]")
+      const next = el.querySelector("[data-carousel-next]")
+      const pagination = el.querySelector("[data-carousel-pagination]")
+      const slides = el.querySelectorAll("[data-carousel-slide]")
+
+      if (
+        !(track instanceof HTMLElement) ||
+        !(prev instanceof HTMLButtonElement) ||
+        !(next instanceof HTMLButtonElement) ||
+        !(pagination instanceof HTMLElement)
+      ) {
+        continue
+      }
+
+      el.dataset.carouselInit = "true"
+      mountCarousel(track, prev, next, pagination, slides)
+    }
+  }
+
+  initCoursesCarousels()
+  document.addEventListener("astro:page-load", initCoursesCarousels)
+</script>

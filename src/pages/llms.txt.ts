@@ -33,6 +33,21 @@ export const GET: APIRoute = async () => {
 
 > ${siteDescription()}
 
+## Entity
+
+- Name: Arandela Barra de Café
+- Type: Specialty coffee bar and roastery (CafeOrCoffeeShop)
+- City: San Luis Potosí, S.L.P., Mexico
+- Focus: Café de especialidad, tueste propio, panadería de casa, cursos de barismo
+- Branches (confirmed): Arandela Himalaya · Arandela Casa Maka · third branch TBD
+
+## Citable facts
+
+- Specialty coffee: 80+ points on the Specialty Coffee Association 100-point scale
+- Roasts coffee in San Luis Potosí for its own bars
+- Founder Julieta Vázquez: Campeona Mexicana de Baristas 2014; Mexico representative at the 2015 World Barista Championship
+- Public ratings cited on-site: 4.8 Facebook · 4.3 Google (200+ reviews) — not used as schema aggregateRating
+
 ## Pages
 
 ${pageLinks || "- (none)"}

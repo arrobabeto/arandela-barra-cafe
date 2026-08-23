@@ -1,4 +1,6 @@
 ---
+// Shared chrome for non-CMS routes (404, posts). CMS pages render the
+// overlaid SiteHeader from SectionHero instead.
 import { phrases } from "~/lib/phrases"
 import { translate } from "~/lib/i18n"
 import type { Locale } from "~/config/locales"
@@ -11,22 +13,22 @@ interface Props {
 const { locale } = Astro.props
 ---
 
-<header class="border-b border-neutral-200">
+<header class="bg-pine-800 border-pine-700 border-b">
   <nav
-    class="container-wide flex items-center justify-between gap-6 py-4"
+    class="container-wide flex items-center justify-between gap-6 py-5"
     aria-label={translate(phrases.menu, locale)}
   >
-    <a href="/" class="text-lg font-semibold tracking-tight text-neutral-900">
+    <a href="/" class="text-cream font-serif text-xl font-bold tracking-tight">
       {siteName()}
     </a>
-    <ul class="flex items-center gap-6 text-sm text-neutral-600">
+    <ul class="text-cream/80 flex items-center gap-6 text-sm">
       <li>
-        <a class="enter:text-brand-700 transition-colors" href="/">
+        <a class="enter:text-amber transition-colors" href="/">
           {translate(phrases.homepage, locale)}
         </a>
       </li>
       <li>
-        <a class="enter:text-brand-700 transition-colors" href="/posts">
+        <a class="enter:text-amber transition-colors" href="/posts">
           {translate(phrases.posts, locale)}
         </a>
       </li>

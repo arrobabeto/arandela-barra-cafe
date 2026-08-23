@@ -1,0 +1,92 @@
+---
+// SectionReviews.astro — Figma section-9-resenas.
+import Stars from "~/components/common/Stars.astro"
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Review {
+  quote?: I18nString
+  author?: I18nString
+  source?: I18nString
+  rating?: number
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  reviews?: Review[]
+  summary?: I18nString
+  linkLabel?: I18nString
+  linkHref?: string
+  locale: Locale
+}
+
+const {
+  id,
+  tag,
+  title,
+  reviews = [],
+  summary,
+  linkLabel,
+  linkHref = "#",
+  locale,
+} = Astro.props
+
+const link = translate(linkLabel, locale)
+---
+
+<section id={id} class="bg-pine-800 py-30" data-testid="section-reviews">
+  <div class="container-wide flex flex-col gap-16">
+    <div class="flex max-w-[800px] flex-col gap-5">
+      <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
+      <h2 class="section-heading text-amber text-[44px] leading-[53px]">
+        {translate(title, locale)}
+      </h2>
+    </div>
+
+    <ul class="grid items-start gap-6 lg:grid-cols-3">
+      {
+        reviews.map((review) => (
+          <li class="bg-pine-700 flex flex-col gap-6 rounded-lg p-8">
+            <Stars
+              count={review.rating ?? 5}
+              label={translate(review.author, locale)}
+            />
+            <blockquote class="text-cream font-serif text-lg leading-[27px] italic">
+              {translate(review.quote, locale)}
+            </blockquote>
+            <div class="flex flex-col gap-1">
+              <span class="text-amber text-sm leading-[18px] font-semibold">
+                {translate(review.author, locale)}
+              </span>
+              <span class="text-cream/50 text-xs leading-4">
+                {translate(review.source, locale)}
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      class="border-pine-700 flex flex-wrap items-center justify-between gap-4 border-t pt-6"
+    >
+      <p class="text-cream/90 text-base leading-[21px]">
+        {translate(summary, locale)}
+      </p>
+      {
+        link && (
+          <a
+            href={linkHref}
+            class="text-amber enter:no-underline text-[15px] font-semibold underline"
+          >
+            {link}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
