@@ -30,6 +30,12 @@ peerDependencyRules:
     # See docs/DEVIATIONS.md D-24.
     eslint-plugin-jsx-a11y>eslint: "10"
 
+# sanitize-html@2.17.x depends on htmlparser2@12 (ESM-only). The package
+# loads it via require() in Node serverless → ERR_REQUIRE_ESM at runtime.
+# See docs/DEVIATIONS.md D-28.
+overrides:
+  sanitize-html>htmlparser2: "9.1.0"
+
 minimumReleaseAgeExclude:
   - "@astrojs/check@0.9.10"
   - astro@7.1.4

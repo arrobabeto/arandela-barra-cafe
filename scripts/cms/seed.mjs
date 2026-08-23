@@ -10,10 +10,12 @@ import {
   buildSeedPages,
   buildSeedPosts,
 } from "../../src/lib/orbitype/seed-data.mjs"
+import { firstI18nValue, readDefaultLocale } from "../lib/locales.mjs"
 
 loadEnvFile()
 
 const yes = hasYesFlag()
+const defaultLocale = readDefaultLocale()
 
 async function main() {
   if (!sqlConfigured()) {
@@ -84,7 +86,7 @@ async function main() {
         {
           title: JSON.stringify(page.title),
           slug: page.slug,
-          lead: JSON.stringify(page.lead ?? { en: "" }),
+          lead: JSON.stringify(page.lead ?? { [defaultLocale]: "" }),
           img: page.img ?? "",
           sections: JSON.stringify(sections),
           keywords: JSON.stringify(page.keywords ?? []),
@@ -104,10 +106,10 @@ async function main() {
 
   for (const post of posts) {
     try {
-      const titleEn = post.title.en
+      const titleKey = post.title[defaultLocale] ?? firstI18nValue(post.title)
       const existing = await orbitypeSql(
-        `SELECT id FROM posts WHERE title->>'en' = :title LIMIT 1`,
-        { title: titleEn },
+        `SELECT id FROM posts WHERE title->>'${defaultLocale}' = :title LIMIT 1`,
+        { title: titleKey },
       )
       if (existing[0]) {
         results.push({ kind: "post", id: existing[0].id, status: "skipped" })
@@ -127,7 +129,7 @@ async function main() {
          RETURNING id`,
         {
           title: JSON.stringify(post.title),
-          lead: JSON.stringify(post.lead ?? { en: "" }),
+          lead: JSON.stringify(post.lead ?? { [defaultLocale]: "" }),
           img: post.img ?? "",
           status: JSON.stringify(
             post.status ?? {

@@ -416,13 +416,13 @@ See V-10 for why routing is self-derived rather than delegated to Astro's i18n m
 
 ---
 
-### D-20 — `I18nString` requires `en`
+### D-20 — `I18nString` tied to configured locales
 
 **Blueprint said:** `Partial<Record<Locale, string>> & { en?: string }` — everything optional.
 
-**Reality:** the predecessor's type requires `en` and treats it as the terminal fallback, which is what makes resolution total. An all-optional type would allow a value that resolves to nothing in every locale.
+**Earlier adaptation:** required `en` as terminal fallback.
 
-**Adaptation:** `en: string` required, with an open index signature for other locales.
+**Current:** `I18nString` is `{ [K in Locale]: string }` plus an open index for legacy keys. `translate()` resolves `locale → DEFAULT_LOCALE → en → ""`. Single-locale sites (e.g. only `de`) typecheck without forcing `en` in every row.
 
 ---
 
@@ -506,6 +506,16 @@ Expected the Vercel build output to show cache configuration, by analogy with IS
 **Earlier claim:** gitignore `.cursor/mcp.json` because it holds live keys.
 
 **Adaptation (ADR-0014):** the file holds only `${env:VAR}` references, so it is safe to commit and clones inherit MCP. `.cursor/mcp.json.example` documents multi-connector scope suffixes. `scripts/check-mcp-safety.mjs` plus the pre-commit hook reject any inlined key.
+
+---
+
+### D-28 — `sanitize-html` requires `htmlparser2@9` on Node serverless
+
+**Problem:** `sanitize-html@2.17.x` depends on `htmlparser2@12`, which is ESM-only. The package loads it with `require("htmlparser2")`. Astro/Vercel production builds succeed, but every request that calls `sanitize()` in `src/lib/sanitize.ts` throws `ERR_REQUIRE_ESM` at runtime.
+
+**Adaptation:** `pnpm-workspace.yaml` overrides `sanitize-html>htmlparser2` to `9.1.0` (CommonJS-compatible). `scripts/check-sanitize-runtime.mjs` imports `sanitize-html` in Node during `pnpm run verify` so CI catches regressions before deploy.
+
+Source: https://github.com/apostrophecms/sanitize-html/issues/663
 
 ---
 

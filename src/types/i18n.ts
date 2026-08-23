@@ -1,9 +1,10 @@
+import type { Locale } from "~/config/locales"
+
 /**
- * Localized string. `en` is required and is the terminal fallback.
- * Other locales are optional so a row authored as `{ en, de }` still
- * renders on a single-locale site.
+ * Localized string keyed by configured locales. `translate()` falls back
+ * locale → DEFAULT_LOCALE → en → "".
  */
-export type I18nString = {
-  en: string
-  [locale: string]: string | undefined
-}
+export type I18nString = { [K in Locale]: string } & Record<
+  string,
+  string | undefined
+>

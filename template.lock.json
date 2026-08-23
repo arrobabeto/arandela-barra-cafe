@@ -2,8 +2,15 @@
   "repository": "arrobabeto/orbitype-astro-template",
   "version": "0.1.0",
   "commit": null,
-  "createdAt": null,
-  "owner": null,
+  "createdAt": "2026-08-23T00:00:00.000Z",
+  "owner": "Arandela Barra de Café",
   "productionBranch": "main",
-  "notes": "Filled by pnpm run bootstrap when cloning into a client project."
+  "connectorId": null,
+  "domain": null,
+  "locale": "es",
+  "project": {
+    "name": "Arandela Barra de Café",
+    "type": "Cafetería de especialidad",
+    "location": "San Luis Potosí, SLP, México"
+  }
 }
