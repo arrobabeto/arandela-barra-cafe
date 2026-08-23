@@ -1,0 +1,132 @@
+---
+// SectionCoffees.astro — Figma section-4-cafes. Origin cards with tasting notes.
+import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Coffee {
+  name?: I18nString
+  badge?: I18nString
+  origin?: I18nString
+  producer?: I18nString
+  specs?: I18nString
+  notes?: I18nString[]
+  roastedOn?: I18nString
+  linkLabel?: I18nString
+  linkHref?: string
+  image?: string
+  imageLabel?: string
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  intro?: I18nString
+  hint?: I18nString
+  coffees?: Coffee[]
+  ctaLabel?: I18nString
+  ctaHref?: string
+  locale: Locale
+}
+
+const {
+  id,
+  tag,
+  title,
+  intro,
+  hint,
+  coffees = [],
+  ctaLabel,
+  ctaHref = "#",
+  locale,
+} = Astro.props
+
+const cta = translate(ctaLabel, locale)
+---
+
+<section id={id} class="bg-cream py-30" data-testid="section-coffees">
+  <div class="container-wide flex flex-col gap-16">
+    <div class="flex max-w-[720px] flex-col gap-4">
+      <Tag label={translate(tag, locale)} tone="caramel" class="w-fit" />
+      <h2 class="section-heading text-espresso text-4xl leading-[48px]">
+        {translate(title, locale)}
+      </h2>
+      <p class="text-espresso/90 text-base leading-[26px]">
+        {translate(intro, locale)}
+      </p>
+      <p class="text-caramel text-[15px] leading-6 font-medium">
+        {translate(hint, locale)}
+      </p>
+    </div>
+
+    <ul class="grid gap-6 lg:grid-cols-3">
+      {
+        coffees.map((coffee) => (
+          <li class="border-caramel/20 flex flex-col rounded-lg border bg-white">
+            <PhotoPlaceholder
+              src={coffee.image}
+              label={coffee.imageLabel}
+              class="aspect-[4/5] rounded-b-none"
+            />
+            <div class="flex flex-1 flex-col gap-4 p-6">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="section-heading text-espresso text-[22px] leading-[29px]">
+                    {translate(coffee.name, locale)}
+                  </h3>
+                  <Tag label={translate(coffee.badge, locale)} tone="caramel" />
+                </div>
+                <p class="text-caramel text-sm leading-[18px] font-semibold">
+                  {translate(coffee.origin, locale)}
+                </p>
+                <p class="text-espresso/70 text-[13px] leading-[17px]">
+                  {translate(coffee.producer, locale)}
+                </p>
+              </div>
+
+              <p class="text-espresso text-[13px] leading-[18px]">
+                {translate(coffee.specs, locale)}
+              </p>
+
+              <ul class="flex flex-wrap gap-1.5">
+                {(coffee.notes ?? []).map((note) => (
+                  <li class="bg-caramel/5 text-caramel rounded-full px-2 py-1 text-xs leading-4 font-medium">
+                    {translate(note, locale)}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="border-caramel/20 mt-auto flex items-center justify-between gap-3 border-t pt-4">
+                <span class="text-espresso/60 text-xs leading-4">
+                  {translate(coffee.roastedOn, locale)}
+                </span>
+                <a
+                  href={coffee.linkHref ?? "#"}
+                  class="text-caramel enter:no-underline text-[13px] leading-[17px] font-semibold underline"
+                >
+                  {translate(coffee.linkLabel, locale)}
+                </a>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      cta && (
+        <div class="flex justify-center">
+          <a
+            href={ctaHref}
+            class="bg-clay enter:bg-clay/90 rounded-md px-7 py-4 text-[15px] font-bold text-white transition-colors"
+          >
+            {cta}
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -24,10 +24,13 @@ Construido con [Astro](https://astro.build) y [Orbitype](https://www.orbitype.co
 corepack enable
 pnpm install
 pnpm run setup
+pnpm run bootstrap   # si aún no tienes template.lock.json
 pnpm dev
 ```
 
 Abre `http://localhost:4321`. En desarrollo el sitio corre en **modo mock** con contenido de ejemplo hasta conectar el CMS en producción.
+
+Antes del primer deploy en Vercel, revisa [docs/FIRST-DEPLOY.md](docs/FIRST-DEPLOY.md) (env de producción, orden CMS, un solo repo git).
 
 ## Requisitos
 
@@ -36,16 +39,18 @@ Abre `http://localhost:4321`. En desarrollo el sitio corre en **modo mock** con 
 
 ## Scripts
 
-| Script                 | Propósito                                                 |
-| ---------------------- | --------------------------------------------------------- |
-| `pnpm dev`             | Servidor de desarrollo en el puerto 4321                  |
-| `pnpm run build`       | Build de producción (según `RENDER_MODE`)                 |
-| `pnpm run setup`       | Crea `.env` desde `.env.example`, sincroniza tipos, husky |
-| `pnpm run cms:install` | Instala el schema del CMS (CLI)                           |
-| `pnpm run cms:seed`    | Carga contenido inicial                                   |
-| `pnpm run lint`        | ESLint, cero warnings                                     |
-| `pnpm run typecheck`   | `astro check`                                             |
-| `pnpm run verify`      | Lint, typecheck, e2e y builds (mock)                      |
+| Script                  | Propósito                                                 |
+| ----------------------- | --------------------------------------------------------- |
+| `pnpm dev`              | Servidor de desarrollo en el puerto 4321                  |
+| `pnpm run build`        | Build de producción (según `RENDER_MODE`)                 |
+| `pnpm run setup`        | Crea `.env` desde `.env.example`, sincroniza tipos, husky |
+| `pnpm run setup:client` | `setup` + `bootstrap` interactivo                         |
+| `pnpm run bootstrap`    | Checklist de proyecto (dominio, locale, lock)             |
+| `pnpm run cms:install`  | Instala el schema del CMS (CLI)                           |
+| `pnpm run cms:seed`     | Carga contenido inicial                                   |
+| `pnpm run lint`         | ESLint, cero warnings                                     |
+| `pnpm run typecheck`    | `astro check`                                             |
+| `pnpm run verify`       | Lint, typecheck, e2e y builds (mock)                      |
 
 ## Configuración
 

@@ -1,0 +1,159 @@
+---
+// SectionLocations.astro — Figma section-10-sucursales.
+// A branch may be `pending`, which renders the announcement card instead.
+import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Action {
+  label?: I18nString
+  href?: string
+}
+
+interface Branch {
+  name?: I18nString
+  address?: I18nString
+  hours?: I18nString
+  hoursBadge?: I18nString
+  description?: I18nString
+  imageLabel?: string
+  image?: string
+  badge?: I18nString
+  pending?: boolean
+  primaryAction?: Action
+  actions?: Action[]
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  lead?: I18nString
+  branches?: Branch[]
+  mapLabel?: string
+  mapEmbedUrl?: string
+  locale: Locale
+}
+
+const {
+  id,
+  tag,
+  title,
+  lead,
+  branches = [],
+  mapLabel,
+  mapEmbedUrl,
+  locale,
+} = Astro.props
+---
+
+<section
+  id={id}
+  class="bg-pine-800 border-pine-700 border-y py-30"
+  data-testid="section-locations"
+>
+  <div class="container-wide flex flex-col gap-16">
+    <div class="flex max-w-[800px] flex-col gap-5">
+      <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
+      <h2 class="section-heading text-amber text-[44px] leading-[53px]">
+        {translate(title, locale)}
+      </h2>
+      <p class="text-cream/85 text-lg leading-[29px]">
+        {translate(lead, locale)}
+      </p>
+    </div>
+
+    <ul class="grid items-start gap-6 lg:grid-cols-3">
+      {
+        branches.map((branch) =>
+          branch.pending ? (
+            <li class="bg-pine-700 border-amber flex flex-col items-center gap-6 rounded-lg border p-10 text-center">
+              <Tag
+                label={translate(branch.badge, locale)}
+                tone="amber"
+                class="rounded-full"
+              />
+              <h3 class="section-heading text-cream text-2xl leading-8">
+                {translate(branch.name, locale)}
+              </h3>
+              <p class="text-cream/60 text-sm leading-[21px]">
+                {translate(branch.description, locale)}
+              </p>
+              <span class="border-cream text-cream/50 rounded border px-6 py-3 text-[13px] leading-[17px] font-semibold">
+                {translate(branch.primaryAction?.label, locale)}
+              </span>
+            </li>
+          ) : (
+            <li class="bg-pine-700 flex flex-col rounded-lg">
+              <PhotoPlaceholder
+                src={branch.image}
+                label={branch.imageLabel}
+                class="h-[220px]"
+              />
+              <div class="flex flex-1 flex-col gap-5 p-6">
+                <div class="flex flex-col gap-2">
+                  <h3 class="section-heading text-amber text-2xl leading-8">
+                    {translate(branch.name, locale)}
+                  </h3>
+                  <p class="text-cream/60 text-sm leading-[18px] font-medium">
+                    {translate(branch.address, locale)}
+                  </p>
+                  <p class="flex flex-wrap items-center gap-2">
+                    <span class="text-cream text-sm leading-[18px] font-semibold">
+                      {translate(branch.hours, locale)}
+                    </span>
+                    <Tag
+                      label={translate(branch.hoursBadge, locale)}
+                      tone="amber"
+                    />
+                  </p>
+                </div>
+                <p class="text-cream/85 text-sm leading-[21px]">
+                  {translate(branch.description, locale)}
+                </p>
+                <div class="mt-auto flex flex-wrap gap-3 pt-2">
+                  {branch.primaryAction?.label && (
+                    <a
+                      href={branch.primaryAction.href ?? "#"}
+                      class="bg-amber text-espresso enter:bg-amber/90 rounded px-5 py-3 text-[13px] leading-[17px] font-bold transition-colors"
+                    >
+                      {translate(branch.primaryAction.label, locale)}
+                    </a>
+                  )}
+                  {(branch.actions ?? []).map((action) => (
+                    <a
+                      href={action.href ?? "#"}
+                      class="border-cream text-cream enter:bg-cream/10 rounded border px-4 py-3 text-[13px] leading-[17px] font-semibold transition-colors"
+                    >
+                      {translate(action.label, locale)}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ),
+        )
+      }
+    </ul>
+
+    {
+      mapEmbedUrl ? (
+        <div class="overflow-hidden rounded-lg">
+          <iframe
+            src={mapEmbedUrl}
+            title={mapLabel ?? "Mapa de sucursales"}
+            class="h-[400px] w-full border-0"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            allow="fullscreen"
+          />
+        </div>
+      ) : (
+        <PhotoPlaceholder label={mapLabel} class="min-h-[400px]" />
+      )
+    }
+  </div>
+</section>

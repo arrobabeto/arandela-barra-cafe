@@ -7,6 +7,7 @@ import type { Locale } from "~/config/locales"
 import {
   organizationLogo,
   organizationName,
+  organizationSameAs,
   siteDescription,
   siteName,
   siteUrl,
@@ -15,25 +16,36 @@ import "~/styles/global.css"
 
 interface Props {
   locale: Locale
+  /**
+   * CMS pages compose their own header and footer from sections so the header
+   * can sit over the hero image, as the design requires. Non-CMS routes keep
+   * the shared chrome.
+   */
+  chrome?: boolean
 }
 
-const { locale } = Astro.props
+const { locale, chrome = true } = Astro.props
+
+const sameAs = organizationSameAs()
 
 const orgGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
+      "@id": `${siteUrl()}/#organization`,
       name: organizationName(),
       url: siteUrl(),
       logo: organizationLogo(),
+      ...(sameAs.length > 0 ? { sameAs } : {}),
     },
     {
       "@type": "WebSite",
+      "@id": `${siteUrl()}/#website`,
       name: siteName(),
       url: siteUrl(),
       description: siteDescription(),
-      publisher: { "@type": "Organization", name: organizationName() },
+      publisher: { "@id": `${siteUrl()}/#organization` },
     },
   ],
 }
@@ -45,13 +57,19 @@ const orgGraph = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+    />
     <slot name="head" />
     <JsonLd data={orgGraph} />
     <ConsentScripts />
   </head>
   <body class="flex min-h-screen flex-col">
-    <Navigation locale={locale} />
+    {chrome && <Navigation locale={locale} />}
     <slot />
-    <Footer locale={locale} />
+    {chrome && <Footer locale={locale} />}
   </body>
 </html>

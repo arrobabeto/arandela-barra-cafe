@@ -51,3 +51,10 @@ No registration file. The registry globs `Section*.astro` by filename.
 ```
 
 Unknown `_orbi.component` values render `DebugPanel.astro` with the payload and the list of known section names — never a blank page or a 500.
+
+## Fonts and CSP
+
+Default CSP (`src/middleware.ts`) sets `font-src 'self'`. Google Fonts will not load without CSP changes or self-hosting.
+
+- Add fonts under `public/fonts/` and `@font-face` in `src/styles/global.css`
+- Default template uses system UI until project fonts are added

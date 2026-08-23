@@ -1,0 +1,74 @@
+---
+// Transparent header that sits over the hero, matching section-0-header in
+// the Figma frame. Content arrives as props so the CMS owns the labels.
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+import { translate } from "~/lib/i18n"
+
+export interface NavLink {
+  label: I18nString
+  href: string
+}
+
+interface Props {
+  brandName?: string
+  logoLetter?: string
+  navLinks?: NavLink[]
+  ctaLabel?: I18nString
+  ctaHref?: string
+  locale: Locale
+}
+
+const {
+  brandName,
+  logoLetter = "A",
+  navLinks = [],
+  ctaLabel,
+  ctaHref = "#",
+  locale,
+} = Astro.props
+
+const cta = translate(ctaLabel, locale)
+---
+
+<header class="relative z-20 h-20">
+  <div class="container-wide flex h-full items-center justify-between">
+    <a href="/" class="flex items-center gap-3">
+      <span
+        class="bg-amber text-espresso flex h-9 w-9 items-center justify-center rounded-full font-serif text-lg font-bold"
+        aria-hidden="true">{logoLetter}</span
+      >
+      <span class="text-cream font-serif text-xl font-bold">{brandName}</span>
+    </a>
+
+    {
+      navLinks.length > 0 && (
+        <nav aria-label={brandName}>
+          <ul class="flex items-center gap-8">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-cream/90 enter:text-amber text-sm font-medium transition-colors"
+                >
+                  {translate(link.label, locale)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    {
+      cta && (
+        <a
+          href={ctaHref}
+          class="border-amber text-amber enter:bg-amber enter:text-espresso rounded border px-5 py-2.5 text-[13px] font-semibold uppercase transition-colors"
+        >
+          {cta}
+        </a>
+      )
+    }
+  </div>
+</header>

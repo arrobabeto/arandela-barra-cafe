@@ -1,4 +1,6 @@
 ---
+// Shared chrome for non-CMS routes. CMS pages render SectionFooter, which
+// carries the editable branch and link content.
 import { phrases } from "~/lib/phrases"
 import { translate } from "~/lib/i18n"
 import type { Locale } from "~/config/locales"
@@ -12,9 +14,9 @@ const { locale } = Astro.props
 const year = new Date().getFullYear()
 ---
 
-<footer class="mt-auto border-t border-neutral-200">
+<footer class="bg-pine-900 border-pine-700 mt-auto border-t">
   <div
-    class="container-wide flex flex-col gap-2 py-8 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between"
+    class="container-wide text-cream/60 flex flex-col gap-2 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"
   >
     <p>
       © {year}

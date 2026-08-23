@@ -112,6 +112,13 @@ export default defineConfig({
         access: "public",
         default: "/favicon.svg",
       }),
+      /** Comma-separated official profile URLs (Instagram, Facebook, TikTok). */
+      PUBLIC_ORGANIZATION_SAME_AS: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+        default: "",
+      }),
       PUBLIC_OG_LOGO_PATH: envField.string({
         context: "client",
         access: "public",

@@ -35,6 +35,7 @@ A hardcoded local prototype is **never** `DONE`. Do not skip from `LOCAL_PROTOTY
 - [ ] Code: reuse or add Section*.astro (+ Section*.schema.ts)
 - [ ] No commercial copy hardcoded as the final source of truth
 - [ ] Local: lint + typecheck; visual check on pnpm dev
+- [ ] Compress images; `pnpm run check:assets` after exports to `public/`
 - [ ] Orbitype: context (confirm connector / environment)
 - [ ] Orbitype: read + backup sections
 - [ ] User confirms mutate SQL

@@ -1,0 +1,96 @@
+---
+// SectionTeam.astro — Figma section-6-equipo.
+import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Member {
+  name?: I18nString
+  badge?: I18nString
+  role?: I18nString
+  image?: string
+  imageLabel?: string
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  paragraphs?: I18nString[]
+  members?: Member[]
+  linkLabel?: I18nString
+  linkHref?: string
+  locale: Locale
+}
+
+const {
+  id,
+  tag,
+  title,
+  paragraphs = [],
+  members = [],
+  linkLabel,
+  linkHref = "#",
+  locale,
+} = Astro.props
+
+const link = translate(linkLabel, locale)
+---
+
+<section id={id} class="bg-pine-800 py-30" data-testid="section-team">
+  <div class="container-wide flex flex-col gap-16">
+    <div class="flex max-w-[800px] flex-col gap-5">
+      <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
+      <h2 class="display-line text-amber text-5xl leading-[58px]">
+        {translate(title, locale)}
+      </h2>
+      {
+        paragraphs.map((paragraph) => (
+          <p class="text-cream/85 text-lg leading-[29px]">
+            {translate(paragraph, locale)}
+          </p>
+        ))
+      }
+    </div>
+
+    <ul class="grid gap-6 lg:grid-cols-3">
+      {
+        members.map((member) => (
+          <li class="flex flex-col gap-4">
+            <PhotoPlaceholder
+              src={member.image}
+              label={member.imageLabel}
+              class="aspect-[819/1024] w-full"
+            />
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="section-heading text-amber text-[22px] leading-[29px]">
+                  {translate(member.name, locale)}
+                </h3>
+                <Tag label={translate(member.badge, locale)} tone="amber" />
+              </div>
+              <p class="text-cream/70 text-sm leading-[18px]">
+                {translate(member.role, locale)}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      link && (
+        <div class="flex justify-center">
+          <a
+            href={linkHref}
+            class="text-amber enter:no-underline text-[15px] font-semibold underline"
+          >
+            {link}
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>

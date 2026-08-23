@@ -54,6 +54,24 @@ jobs:
       - run: pnpm run check:middleware
       - run: pnpm run check:no-ddl-in-api
       - run: pnpm run cms:validate
+      - run: pnpm run check:sanitize
+      - run: pnpm run check:git-remote
+      - name: check:vercel-env accepts valid production URL
+        run: |
+          VERCEL=1 VERCEL_ENV=production \
+          PUBLIC_SITE_URL=https://ci-example.test \
+          PUBLIC_SITE_NAME=CI \
+          ORBITYPE_API_SQL_KEY=test-key \
+          ORBITYPE_MOCK=false \
+          pnpm run check:vercel-env
+      - name: check:vercel-env rejects localhost in production
+        run: |
+          VERCEL=1 VERCEL_ENV=production \
+          PUBLIC_SITE_URL=http://localhost:4321 \
+          PUBLIC_SITE_NAME=CI \
+          ORBITYPE_API_SQL_KEY=test-key \
+          ORBITYPE_MOCK=false \
+          pnpm run check:vercel-env && exit 1 || exit 0
 
   e2e-mock:
     needs: install

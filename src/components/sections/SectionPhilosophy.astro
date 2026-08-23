@@ -1,0 +1,97 @@
+---
+// SectionPhilosophy.astro — Figma section-3-especialidad.
+// Two-column intro over a row of principle cards.
+import PhotoPlaceholder from "~/components/common/PhotoPlaceholder.astro"
+import Tag from "~/components/common/Tag.astro"
+import { translate } from "~/lib/i18n"
+import type { I18nString } from "~/types/i18n"
+import type { Locale } from "~/config/locales"
+
+interface Card {
+  title?: I18nString
+  text?: I18nString
+}
+
+interface Props {
+  id?: string
+  tag?: I18nString
+  title?: I18nString
+  paragraphs?: I18nString[]
+  imageLabel?: string
+  image?: string
+  cards?: Card[]
+  linkLabel?: I18nString
+  linkHref?: string
+  locale: Locale
+}
+
+const {
+  id,
+  tag,
+  title,
+  paragraphs = [],
+  imageLabel,
+  image,
+  cards = [],
+  linkLabel,
+  linkHref = "#",
+  locale,
+} = Astro.props
+
+const link = translate(linkLabel, locale)
+---
+
+<section id={id} class="bg-pine-800 py-30" data-testid="section-philosophy">
+  <div class="container-wide flex flex-col gap-20">
+    <div class="grid items-center gap-20 lg:grid-cols-2">
+      <div class="flex flex-col gap-6">
+        <Tag label={translate(tag, locale)} tone="amber" class="w-fit" />
+        <h2 class="section-heading text-cream text-4xl leading-[45px]">
+          {translate(title, locale)}
+        </h2>
+        {
+          paragraphs.map((paragraph) => (
+            <p class="text-cream/85 text-base leading-[26px]">
+              {translate(paragraph, locale)}
+            </p>
+          ))
+        }
+      </div>
+      <PhotoPlaceholder
+        src={image}
+        label={imageLabel}
+        class="aspect-[3/4] max-h-[420px] w-full max-w-[320px] justify-self-center lg:justify-self-end"
+      />
+    </div>
+
+    {
+      cards.length > 0 && (
+        <ul class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {cards.map((card) => (
+            <li class="bg-pine-700 flex flex-col gap-4 rounded-lg p-8">
+              <h3 class="section-heading text-amber text-xl leading-[27px]">
+                {translate(card.title, locale)}
+              </h3>
+              <p class="text-cream/85 text-sm leading-[21px]">
+                {translate(card.text, locale)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      link && (
+        <div class="flex justify-center">
+          <a
+            href={linkHref}
+            class="text-amber enter:no-underline text-[15px] font-semibold underline"
+          >
+            {link}
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>

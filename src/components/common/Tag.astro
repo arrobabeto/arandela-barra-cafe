@@ -1,0 +1,31 @@
+---
+// Small uppercase label used above headings and inside cards.
+// Tone follows the surface the tag sits on.
+interface Props {
+  label: string
+  tone?: "amber" | "caramel" | "ink"
+  class?: string
+}
+
+const { label, tone = "amber", class: className = "" } = Astro.props
+
+const tones = {
+  amber: "border-amber/100 bg-amber/10 text-amber",
+  caramel: "border-caramel bg-caramel/10 text-caramel",
+  ink: "border-espresso bg-espresso/7 text-espresso",
+} as const
+---
+
+{
+  label && (
+    <span
+      class:list={[
+        "inline-flex rounded border px-2.5 py-1 text-[11px] leading-[14px] font-medium uppercase",
+        tones[tone],
+        className,
+      ]}
+    >
+      {label}
+    </span>
+  )
+}

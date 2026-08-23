@@ -44,4 +44,10 @@ const heading = translate(title, locale)
 - Add `client:*` without explicit performance justification
 - Assume arrays exist — default with `?? []` before `.map()`
 
+## Interactivity
+
+Prefer native HTML (`<details>`, `<dialog>`, form `action`) and CSS-only states first.
+
+Small vanilla `<script>` blocks without a framework are allowed when HTML/CSS cannot do the job (e.g. carousel). Any new script must still pass `tests/e2e/no-client-js.spec.ts` (no framework or GTM bundles).
+
 Unknown section types fall through to `DebugPanel` — fix the component name or add the file.

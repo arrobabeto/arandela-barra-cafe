@@ -3,46 +3,29 @@ import { LOCALES, DEFAULT_LOCALE } from "~/config/locales"
 import { translate } from "~/lib/i18n"
 import { localePath } from "~/lib/i18n"
 import { stripHtml } from "~/lib/sanitize"
+import { buildPageJsonLd, stringHead } from "~/lib/seo-jsonld"
+import type { SeoAlternate, SeoData } from "~/lib/seo-types"
 import {
   absoluteUrl,
   organizationLogo,
   organizationName,
   siteDescription,
   siteName,
-  siteUrl,
 } from "~/lib/site"
 import type { Page } from "~/types/page"
 import type { Post } from "~/types/post"
 
-export type SeoAlternate = {
-  hreflang: string
-  href: string
-}
-
-export type SeoData = {
-  title: string
-  description: string
-  keywords: string[]
-  canonical: string
-  alternates: SeoAlternate[]
-  ogTitle: string
-  ogDescription: string
-  ogImage: string
-  ogType: string
-  twitterCard: string
-  twitterSite: string
-  twitterCreator: string
-  jsonLd: Record<string, unknown>
-}
+export type {
+  SeoAlternate,
+  SeoData,
+  SeoFaq,
+  SeoLocation,
+} from "~/lib/seo-types"
 
 function truncate(text: string, max: number): string {
   const clean = text.trim()
   if (clean.length <= max) return clean
   return `${clean.slice(0, max - 1).trimEnd()}…`
-}
-
-function pageSlugPath(slug: string): string {
-  return slug === "home" ? "" : slug
 }
 
 export function buildPageSeo(options: {
@@ -51,20 +34,33 @@ export function buildPageSeo(options: {
   path: string
 }): SeoData {
   const { page, locale, path } = options
-  const title = truncate(translate(page.title, locale) || siteName(), 60)
+  const headOverride =
+    page.head && typeof page.head === "object" ? page.head : {}
+
+  const titleFallback = truncate(
+    translate(page.title, locale) || siteName(),
+    60,
+  )
+  const title = truncate(stringHead(headOverride, "title") ?? titleFallback, 60)
+
   const rawDescription =
+    stringHead(headOverride, "description") ||
     translate(page.lead, locale) ||
-    (typeof page.head?.["description"] === "string"
-      ? page.head["description"]
-      : "") ||
     siteDescription()
-  const description = truncate(stripHtml(rawDescription), 160)
+  const description = truncate(stripHtml(rawDescription), 156)
+
+  const ogTitle = truncate(stringHead(headOverride, "ogTitle") ?? title, 60)
+  const ogDescription = truncate(
+    stripHtml(stringHead(headOverride, "ogDescription") ?? description),
+    156,
+  )
+
   const keywords = Array.isArray(page.keywords)
     ? page.keywords.map(String).filter((k) => k && k !== "...")
     : []
 
   const canonical = absoluteUrl(path)
-  const slug = pageSlugPath(page.slug)
+  const isHome = page.slug === "home" || path === "/" || path === ""
   const alternates: SeoAlternate[] = LOCALES.map((loc) => ({
     hreflang: loc,
     href: absoluteUrl(localePath(loc, page.slug)),
@@ -77,56 +73,33 @@ export function buildPageSeo(options: {
   const ogImage = page.img
     ? absoluteUrl(page.img)
     : absoluteUrl(
-        `/api/og/page?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
+        `/api/og/page?title=${encodeURIComponent(ogTitle)}&description=${encodeURIComponent(ogDescription)}`,
       )
 
-  const headOverride =
-    page.head && typeof page.head === "object" ? page.head : {}
-
-  const seo: SeoData = {
-    title:
-      typeof headOverride["title"] === "string"
-        ? truncate(String(headOverride["title"]), 60)
-        : title,
-    description:
-      typeof headOverride["description"] === "string"
-        ? truncate(stripHtml(String(headOverride["description"])), 160)
-        : description,
+  return {
+    title,
+    description,
     keywords,
     canonical,
     alternates,
-    ogTitle: title,
-    ogDescription: description,
+    ogTitle,
+    ogDescription,
     ogImage,
     ogType: "website",
     twitterCard: "summary_large_image",
     twitterSite: "",
     twitterCreator: "",
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: title,
+    jsonLd: buildPageJsonLd({
+      title,
       description,
-      url: canonical,
-      isPartOf: {
-        "@type": "WebSite",
-        name: siteName(),
-        url: siteUrl(),
-      },
-      publisher: {
-        "@type": "Organization",
-        name: organizationName(),
-        logo: {
-          "@type": "ImageObject",
-          url: organizationLogo(),
-        },
-      },
-    },
+      canonical,
+      path,
+      isHome,
+      head: headOverride,
+      createdAt: page.created_at,
+      updatedAt: page.updated_at,
+    }),
   }
-
-  // Suppress unused for slug (kept for clarity / future use)
-  void slug
-  return seo
 }
 
 export function buildPostSeo(options: {
@@ -138,7 +111,7 @@ export function buildPostSeo(options: {
   const title = truncate(translate(post.title, locale) || siteName(), 60)
   const description = truncate(
     stripHtml(translate(post.lead, locale) || siteDescription()),
-    160,
+    156,
   )
   const canonical = absoluteUrl(path)
   const ogImage = post.img
@@ -146,6 +119,24 @@ export function buildPostSeo(options: {
     : absoluteUrl(
         `/api/og/post?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
       )
+
+  const article: Record<string, unknown> = {
+    "@type": "Article",
+    headline: title,
+    description,
+    url: canonical,
+    image: ogImage,
+    publisher: {
+      "@type": "Organization",
+      name: organizationName(),
+      logo: {
+        "@type": "ImageObject",
+        url: organizationLogo(),
+      },
+    },
+  }
+  if (post.updated_at) article["dateModified"] = post.updated_at
+  if (post.created_at) article["datePublished"] = post.created_at
 
   return {
     title,
@@ -167,19 +158,7 @@ export function buildPostSeo(options: {
     twitterCreator: "",
     jsonLd: {
       "@context": "https://schema.org",
-      "@type": "Article",
-      headline: title,
-      description,
-      url: canonical,
-      image: ogImage,
-      publisher: {
-        "@type": "Organization",
-        name: organizationName(),
-        logo: {
-          "@type": "ImageObject",
-          url: organizationLogo(),
-        },
-      },
+      "@graph": [article],
     },
   }
 }
